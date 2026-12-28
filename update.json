@@ -1,9 +1,9 @@
 {
- "version": "2.8.0",
+ "version": "2.8.1",
  "base": 1,
- "ref": "c80aac76efd1bd293ca4b04261f6341e5f4a30e4",
+ "ref": "8c8f5e30a1e030699b9e6086be03d49fa52de722",
  "notes": [
-  "Cutloose now updates itself"
+  "Fixed: clicking a cutout on the main menu now selects it, so Edit, Dress up, Sound and Delete work on the one you clicked"
  ],
  "files": {
   "main.js": [
@@ -39,7 +39,7 @@
    646
   ],
   "package.json": [
-   "070e05b627921b7e6cbc9ab4d16767d459c7e4b1b7829394f22605bd891bf012",
+   "d8efa2634f4823b869d11c2f02172be4682cdb255e3fd35f11fc5693ead2c799",
    1667
   ],
   "NOTICES.txt": [
@@ -2647,8 +2647,8 @@
    13197
   ],
   "ui/studio.js": [
-   "a0e650091c8793e370f877a540d2e7bfe9b4f8b9771c4d3f2e5cb83aa088c29d",
-   75258
+   "d265f4d74a864ec1707ae550b399e821c8597bbc127b393cc117173f74abdcb6",
+   75260
   ],
   "ui/vox/alien/0.ogg": [
    "260ac0e67ed32870da6b43c10ed9218df3defb9ac1e3b57ff18dc44b3b3c0fab",
