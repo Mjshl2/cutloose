@@ -8,11 +8,11 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 SetCompressorDictSize 32
 BrandingText " "
-VIProductVersion "2.8.0.0"
+VIProductVersion "2.8.1.0"
 VIAddVersionKey ProductName "Cutloose"
 VIAddVersionKey FileDescription "Cutloose installer"
-VIAddVersionKey FileVersion "2.8.0"
-VIAddVersionKey ProductVersion "2.8.0"
+VIAddVersionKey FileVersion "2.8.1"
+VIAddVersionKey ProductVersion "2.8.1"
 VIAddVersionKey LegalCopyright "2026"
 !define MUI_ICON "icon.ico"
 !define MUI_UNICON "icon.ico"
@@ -38,7 +38,7 @@ Section
   CreateShortcut "$DESKTOP\Cutloose.lnk" "$INSTDIR\Cutloose.exe"
   WriteRegStr HKCU "Software\Cutloose" "Dir" "$INSTDIR"
   WriteRegStr HKCU "${U}" "DisplayName" "Cutloose"
-  WriteRegStr HKCU "${U}" "DisplayVersion" "2.8.0"
+  WriteRegStr HKCU "${U}" "DisplayVersion" "2.8.1"
   WriteRegStr HKCU "${U}" "DisplayIcon" "$INSTDIR\Cutloose.exe"
   WriteRegStr HKCU "${U}" "UninstallString" '"$INSTDIR\Uninstall Cutloose.exe"'
   WriteRegDWORD HKCU "${U}" "EstimatedSize" 625000

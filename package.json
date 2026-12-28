@@ -1,7 +1,7 @@
 {
  "name": "cutloose",
  "productName": "Cutloose",
- "version": "2.8.0",
+ "version": "2.8.1",
  "description": "Cut anything out of a video and let it loose on your desktop",
  "author": "Cutloose",
  "main": "boot.js",
