@@ -1,14 +1,17 @@
 {
- "version": "2.8.1",
+ "version": "2.9.0",
  "base": 1,
- "ref": "8c8f5e30a1e030699b9e6086be03d49fa52de722",
+ "ref": "f36d5d65e74c2d7d0e59a68d69b33e73602b53f7",
  "notes": [
-  "Fixed: clicking a cutout on the main menu now selects it, so Edit, Dress up, Sound and Delete work on the one you clicked"
+  "Play online with a friend in all three games. Open a room on a game’s Online page and send them the code.",
+  "Your friend gets your cutouts for the game automatically.",
+  "Easy is much easier now, and Normal and Hard are gentler too.",
+  "Hitting a bystander costs a few points instead of a life. The Rules page lets you change that."
  ],
  "files": {
   "main.js": [
-   "7dfe7c6ddedaf93391a273285ab412d21e736d2bf839d5d897b3e59e5802d65f",
-   68621
+   "84e5a709c731ad98c1f4aa1e9517066fc9ce8271310d12200dfb9d83aeb72f6d",
+   69200
   ],
   "boot.js": [
    "ef92e93fdcad8cc9edb68c775c90cd43e0658675a4cb838146c1bd185a66d043",
@@ -39,8 +42,8 @@
    646
   ],
   "package.json": [
-   "d8efa2634f4823b869d11c2f02172be4682cdb255e3fd35f11fc5693ead2c799",
-   1667
+   "feea900a50e533a31be4c5114970386a4b6f2629cf3cdef67c5d28950b5634d6",
+   1895
   ],
   "NOTICES.txt": [
    "5b96111400d7d7c0d2f5ef3956c822638c0ae7825dbcbebd1286fef655e36d92",
@@ -55,16 +58,16 @@
    536
   ],
   "ui/arcade.css": [
-   "74c00f8d1bd656769b9cc68801bf3b81d138ed73296fc4ccf7846a2abe8d5495",
-   3433
+   "45e82f1f5b827110a3858da1fc3a377f8f8687a91c99282e44facaf87c74439d",
+   3478
   ],
   "ui/arcade.html": [
-   "bad2391323a4464b8e9dd5dab70ef44240ff9dcc872645a80f4b45464abc905b",
-   5394
+   "90fd05349b37cfaecdd2d59f525f29798a16bf8b7baf0a422ae074365ba04dd2",
+   5568
   ],
   "ui/arcade.js": [
-   "c5b34a46d554c13e044586b178633227d4ca792c5b0beecfe7a30e4a6fad3980",
-   34537
+   "1b77fe48ff564d3a17dc0d9920ca86cd373dfd875496074ba062e6acab82a9d8",
+   34800
   ],
   "ui/arms.js": [
    "bb78568f1300e392cbcd68149a0f6848d5244c2c4695a1b8c7f14f15a602dc82",
@@ -83,8 +86,8 @@
    3099
   ],
   "ui/brawl.js": [
-   "491f8532d188b4067b91745961894faba2fafa87c00b06325bdf4b0c278dfd4f",
-   34794
+   "7e20200a08b1ad227756ecfcc1982939edee8f31a4fba83a5752981bc694daca",
+   34793
   ],
   "ui/card.js": [
    "febc9254a48bf5a640bf6bbdf82553c731de9c468bf4df4b647c6bc67b5f814e",
@@ -111,8 +114,8 @@
    18477
   ],
   "ui/drive.js": [
-   "e10b6435dd978691e0a334e063d0ba8bbfef94e356c3dfca35a1b0a8166cd258",
-   38825
+   "cbf714565c12e94d61cae07e89ae844099a8f471d51148fc0654b4e04bedbd12",
+   38826
   ],
   "ui/ears.html": [
    "a769e7eec83d93be446a62df65091e1515263877fda03a83f1766d96dbaa87ec",
@@ -619,12 +622,12 @@
    17856
   ],
   "ui/game.html": [
-   "bb98f3e422ba5a95495057591742d163cbc4f61bb3ea548171c5d3a545c0f5d6",
-   7245
+   "e269b6f38162922795732607bc7f724d3793280917eebfa19976101dcb72faf4",
+   7630
   ],
   "ui/game.js": [
-   "609b2571f9d3caef3f07e6f39d6ad62ef8ae3a18a518fbebc86667ba57f33911",
-   99823
+   "30705ebcfd86f143853ca1e9dfff0a11dfb21e34caeb03b47eee55cfc474996c",
+   100892
   ],
   "ui/gear/army.webp": [
    "1e0caf53b14124fdc826cfbe50e1a74e70b3191ad1678fa9b0c976645be5a6d1",
@@ -899,8 +902,8 @@
    6328
   ],
   "ui/glass.js": [
-   "964bb443c3aa9ab7e814ae176c533d5b91b7e1e344b0fb0db91887f7943fdb7c",
-   8822
+   "9fac87d4e4efe18ad1f6822882dd0ba29c85bb3340f0d57c4b8f7a0f964901c7",
+   8792
   ],
   "ui/hero/ace_cross0.webp": [
    "83a77577328060c0a6d9f9cdc69b31b563f77617ce60094320d60087a9d5ef7f",
@@ -1359,12 +1362,28 @@
    609
   ],
   "ui/kit.js": [
-   "009dfaab2fb6c03cbc0f519f9f9c57f55c46ea7d5ead4ee81616daba8c7050cd",
-   29697
+   "e0d123a607c9d0718480dea604fdeaaba37fba56f0a26535677169ae25336297",
+   29957
   ],
   "ui/lib/three.js": [
    "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
    691648
+  ],
+  "ui/lobby.css": [
+   "fc1137db537d50fb740f2f40fd5ab75664e5413c2cae1244db3e13508ff7289a",
+   3644
+  ],
+  "ui/lobby.js": [
+   "c629c8c3ce40c69280817bcd069c196e6ee8fcfa3ef9c4f828821b8f5b9ba1ec",
+   29246
+  ],
+  "ui/net-link.js": [
+   "8d16a8be70b548db1e312d98f88d94ad8ed46c0f6cff6551a74aacaddad58941",
+   8168
+  ],
+  "ui/net.js": [
+   "3a8100de9b03b65c34617894dabeb938b35f9f2041d8619c2813b048d2e57091",
+   10948
   ],
   "ui/prop/ammo.webp": [
    "2e7caf5b7a6f58161073e44cf31aa4e1968cb1e1aae92a1271fdb89563a35dd3",
@@ -1671,8 +1690,8 @@
    374169
   ],
   "ui/rail.js": [
-   "5569f76e61f900accdc7e457114debce392df9fbf78b318bc6e5382c5c04652e",
-   180943
+   "71f675516b185bd0e1a3181206b0a096ebb08fa6e6c39b6e41c937f869853b6d",
+   181059
   ],
   "ui/rec.html": [
    "c9d5cfed05393e19d26dd90fbd6ab562a4acdad0cb9d47cc14444a75c91cf714",
@@ -2639,16 +2658,16 @@
    12064
   ],
   "ui/studio.css": [
-   "18bbc002d29fd66844ae9c72496e5c10016734b4d9d2c0731378164beab420eb",
-   19096
+   "f5b0295361aff0fa4510b5f15eec13a64618ebe313441698c20a275fbf91722c",
+   19487
   ],
   "ui/studio.html": [
-   "05f5e60650e3cc94fb98c1be19dbb9486d21d5c4a4e5b4a746e20c412b9754a0",
-   13197
+   "3bc85b167b86dc4fcc6197395311e13792f4e7468cae6b8ddeac14c19b31cdcc",
+   13731
   ],
   "ui/studio.js": [
-   "d265f4d74a864ec1707ae550b399e821c8597bbc127b393cc117173f74abdcb6",
-   75260
+   "a755b285238afe73378b654b26f5ec696c3e6af0ffadd40fad86b86d76b730fc",
+   75825
   ],
   "ui/vox/alien/0.ogg": [
    "260ac0e67ed32870da6b43c10ed9218df3defb9ac1e3b57ff18dc44b3b3c0fab",
