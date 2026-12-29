@@ -336,3 +336,6 @@ const keep = async (put, fresh) => {
 };
 $('#desk').onclick = () => keep(true); $('#lib').onclick = () => keep(false); $('#copy').onclick = () => keep(false, true);
 cl.do('desk').then(desk); crew();
+
+$('#joinb').onclick = () => { $('#joinc').value = ''; $('#joingo').disabled = true; $('#joinbox').showModal(); $('#joinc').focus(); }; $('#joinx').onclick = () => $('#joinbox').close(); $('#joinc').oninput = e => { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5); e.target.value = v; $('#joingo').disabled = v.length < 5; }; $('#joinc').onkeydown = e => { if (e.key === 'Enter' && !$('#joingo').disabled) $('#joingo').click(); };
+$('#joingo').onclick = () => { $('#joinbox').close(); cl.do('playGame', { join: $('#joinc').value }); };

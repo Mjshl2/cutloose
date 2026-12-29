@@ -1,87 +1,87 @@
 {
- "name": "cutloose",
- "productName": "Cutloose",
- "version": "2.8.1",
- "description": "Cut anything out of a video and let it loose on your desktop",
- "author": "Cutloose",
- "main": "boot.js",
- "dependencies": {
-  "koffi": "^3.5.1",
-  "onnxruntime-node": "1.31.1"
- },
- "devDependencies": {
-  "electron": "45.8.2",
-  "electron-builder": "26.18.0"
- },
- "build": {
-  "appId": "app.cutloose.desktop",
+  "name": "cutloose",
   "productName": "Cutloose",
-  "directories": {
-   "output": "dist"
+  "version": "2.9.0",
+  "description": "Cut anything out of a video and let it loose on your desktop",
+  "author": "Cutloose",
+  "main": "boot.js",
+  "dependencies": {
+    "koffi": "^3.5.1",
+    "onnxruntime-node": "1.31.1"
   },
-  "electronVersion": "45.8.2",
-  "npmRebuild": false,
-  "files": [
-   "main.js",
-   "boot.js",
-   "swap.js",
-   "update.js",
-   "walk.js",
-   "winlist.js",
-   "engine.js",
-   "preload.js",
-   "heic/**",
-   "ui/**",
-   "package.json",
-   "!node_modules/onnxruntime-node/bin/napi-v6/{linux,darwin}/**",
-   "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**",
-   "!**/*.md",
-   "!**/*.map",
-   "!node_modules/@koromix/koffi-linux-*/**",
-   "!node_modules/koffi/{src,vendor,doc}/**/*.{cc,hh,c,h,asm,S,md}",
-   "!node_modules/@koromix/**/*.lib"
-  ],
-  "extraResources": [
-   {
-    "from": "models",
-    "to": "models"
-   },
-   {
-    "from": "bin",
-    "to": "bin"
-   },
-   {
-    "from": "NOTICES.txt",
-    "to": "NOTICES.txt"
-   },
-   {
-    "from": "examples",
-    "to": "examples"
-   }
-  ],
-  "electronLanguages": [
-   "en-US"
-  ],
-  "win": {
-   "target": [
-    {
-     "target": "nsis",
-     "arch": [
-      "x64"
-     ]
-    }
-   ],
-   "icon": "icon.ico",
-   "artifactName": "Cutloose Setup.${ext}"
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
   },
-  "nsis": {
-   "oneClick": true,
-   "perMachine": false,
-   "createDesktopShortcut": true,
-   "runAfterFinish": true,
-   "differentialPackage": false
+  "build": {
+    "appId": "app.cutloose.desktop",
+    "productName": "Cutloose",
+    "directories": {
+      "output": "dist"
+    },
+    "electronVersion": "45.8.2",
+    "npmRebuild": false,
+    "files": [
+      "main.js",
+      "boot.js",
+      "swap.js",
+      "update.js",
+      "walk.js",
+      "winlist.js",
+      "engine.js",
+      "preload.js",
+      "heic/**",
+      "ui/**",
+      "package.json",
+      "!node_modules/onnxruntime-node/bin/napi-v6/{linux,darwin}/**",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**",
+      "!**/*.md",
+      "!**/*.map",
+      "!node_modules/@koromix/koffi-linux-*/**",
+      "!node_modules/koffi/{src,vendor,doc}/**/*.{cc,hh,c,h,asm,S,md}",
+      "!node_modules/@koromix/**/*.lib"
+    ],
+    "extraResources": [
+      {
+        "from": "models",
+        "to": "models"
+      },
+      {
+        "from": "bin",
+        "to": "bin"
+      },
+      {
+        "from": "NOTICES.txt",
+        "to": "NOTICES.txt"
+      },
+      {
+        "from": "examples",
+        "to": "examples"
+      }
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "Cutloose Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "runAfterFinish": true,
+      "differentialPackage": false
+    },
+    "asar": false
   },
-  "asar": false
- },
- "base": 1
+  "base": 1
 }

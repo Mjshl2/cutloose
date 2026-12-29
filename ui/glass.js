@@ -34,5 +34,5 @@ const GLASS = (() => {
     if (t < .7) { const a = .5 * (1 - t / .7), q = x.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .42, w / 2, h / 2, Math.max(w, h) * .68); q.addColorStop(0, 'rgba(190,10,20,0)'); q.addColorStop(1, `rgba(190,10,20,${a})`); x.fillStyle = q; x.fillRect(0, 0, w, h); }
     return t < 1.75 || O.S.some(s => !s.gone && t < 3); }
   return { cv, hit(X, Y) { (this.want ||= []).push([X, Y]); }, clear() { L = []; this.want = null; if (dirty) { x.clearRect(0, 0, w, h); dirty = false; } }, count: () => L.length,
-    step(dt, src) { if (this.want) { if (w !== innerWidth || h !== innerHeight) { w = cv.width = innerWidth; h = cv.height = innerHeight; } for (const [X, Y] of this.want) { L.push(make(X, Y, src || [])); if (L.length > 2) L.shift(); } this.want = null; } if (!L.length && !dirty) return; x.clearRect(0, 0, w, h); L = L.filter(o => draw(o, dt)); dirty = L.length > 0; if (!dirty) x.clearRect(0, 0, w, h); } };
+    step(dt, src) { if (this.want) { if (w !== W() || h !== H()) { w = cv.width = W(); h = cv.height = H(); } for (const [X, Y] of this.want) { L.push(make(X, Y, src || [])); if (L.length > 2) L.shift(); } this.want = null; } if (!L.length && !dirty) return; x.clearRect(0, 0, w, h); L = L.filter(o => draw(o, dt)); dirty = L.length > 0; if (!dirty) x.clearRect(0, 0, w, h); } };
 })();

@@ -75,3 +75,5 @@ body[data-view=home] #v-home{grid-template:minmax(0,1fr)/308px minmax(0,1fr);ove
 @media (max-height:700px){#side{gap:10px;padding:12px 16px}#drop{padding:12px}#drop p{display:none}#drop h1{margin-bottom:10px;font-size:19px}#drop svg{width:24px;height:24px;top:11px}#side h2{font-size:15px;margin-bottom:6px}#side .chk{margin-bottom:5px;font-size:14px}}
 
 #upgo{padding:7px 13px;font-size:14px;margin:0 14px 0 auto}#upgo:not([hidden])+#ver{margin-left:0}.uprow{display:flex;align-items:center;gap:12px;margin:0 0 14px}.uprow button{flex:none}.uprow .hint{margin:0}#news ul{margin:0 0 20px;padding-left:20px;line-height:1.5}#news{width:480px}
+
+#joinb{margin-top:7px;font-size:14.5px}#joinbox{width:440px}#joinbox p{color:var(--soft)}#joinc{background:#041816;color:var(--paper);border:2px solid #ffffff40;border-radius:4px;width:100%;font-size:28px;font-weight:700;letter-spacing:.16em;text-align:center;padding:10px;margin-bottom:18px}#joinbox .row{justify-content:flex-end;margin:0}#joinbox .row button{flex:none;padding:10px 18px}

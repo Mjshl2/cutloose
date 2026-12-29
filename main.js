@@ -5,7 +5,7 @@ const TEST = process.env.CUTLOOSE_TEST, VERSION = require('./package.json').vers
 app.setAppUserModelId('app.cutloose.desktop');
 app.commandLine.appendSwitch('disable-component-update');
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
-app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion'); // keep dancers moving behind other windows
+app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion,WebRtcHideLocalIpsWithMdns'); // keep dancers moving behind other windows
 protocol.registerSchemesAsPrivileged([{ scheme: 'cl', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, corsEnabled: true } }]);
 
 const DATA = app.getPath('userData'), LIB = path.join(DATA, 'library'), TEMP = path.join(os.tmpdir(), 'cutloose'), STATE = path.join(DATA, 'state.json');
@@ -210,12 +210,12 @@ ipcMain.on('beat', (e, b) => { if (ears && e.sender === ears.webContents) { if (
 
 // ---------- light gun game ----------
 const GAMES = { gallery: ['Shooting gallery', 'cl://ui/game.html'], brawl: ['Street brawl', 'cl://ui/arcade.html?brawl'], drive: ['Road rampage', 'cl://ui/arcade.html?drive'] };
-let game = null, gameHid = false, gameKind = '';
+let game = null, gameHid = false, gameKind = ''; const gameUrl = (k, join) => { const c = String(join || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5), u = GAMES[k][1]; return c ? u + (u.includes('?') ? '&' : '?') + 'join=' + c : u; };
 function openGame(a) {
-  const kind = GAMES[a?.kind] ? a.kind : 'gallery'; if (game) { if (gameKind !== kind) { gameKind = kind; game.loadURL(GAMES[kind][1]); } game.show(); game.focus(); return; } gameKind = kind;
+  const kind = GAMES[a?.kind] ? a.kind : 'gallery', url = gameUrl(kind, a?.join); if (game) { if (gameKind !== kind || a?.join) { gameKind = kind; game.loadURL(url); } game.show(); game.focus(); return; } gameKind = kind;
   const at = studio && !studio.isDestroyed() ? screen.getDisplayMatching(studio.getBounds()) : screen.getDisplayNearestPoint(screen.getCursorScreenPoint()), b = at.bounds; gameHid = !state.hidden && state.dancers.length > 0; if (gameHid) showAll(false);
   game = new BrowserWindow({ x: b.x, y: b.y, width: b.width, height: b.height, transparent: true, frame: false, resizable: false, movable: false, minimizable: false, maximizable: false, fullscreenable: false, hasShadow: false, skipTaskbar: true, alwaysOnTop: true, show: false, title: GAMES[kind][0], backgroundColor: '#00000000', icon: ICON, webPreferences: { preload: path.join(__dirname, 'preload.js'), backgroundThrottling: false } });
-  const me = game; me.setAlwaysOnTop(true, 'screen-saver'); own.add(handle(me)); me.loadURL(GAMES[kind][1]); me.once('ready-to-show', () => { me.setBounds(b); me.show(); me.focus(); if (studio) studio.minimize(); });
+  const me = game; me.setAlwaysOnTop(true, 'screen-saver'); own.add(handle(me)); me.loadURL(url); me.once('ready-to-show', () => { me.setBounds(b); me.show(); me.focus(); if (studio) studio.minimize(); });
   me.on('closed', () => { game = null; if (gameHid) showAll(true); gameHid = false; if (studio) { studio.restore(); studio.focus(); } });
 }
 const gameSpots = () => { const b = game.getBounds(); lookAround(); return ground.filter(p => !p.id.startsWith('floor') && p.x1 > b.x && p.x0 < b.x + b.width && p.y > b.y && p.y < b.y + b.height).map(p => ({ x0: p.x0 - b.x, x1: p.x1 - b.x, y: p.y - b.y })); }; // the tops of open windows: good places to hide behind
@@ -227,6 +227,7 @@ async function pickBg() { const r = await dialog.showOpenDialog(game, { title: '
 ipcMain.handle('game', (e, op, a) => {
   if (!game || e.sender !== game.webContents) return null;
   if (op === 'info') { const L = library().filter(i => i.ready); for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } L.push(...examples()); return { hitV: state.hitV || {}, clips: L.map(i => ({ ex: !!i.ex, bare: !!i.ex && fs.existsSync(path.join(EXDIR, i.id, 'bare.webm')), armed: i.armed || null, fps: i.fps, voice: i.voice, id: i.id, name: i.name, w: i.w, h: i.h, sound: i.audio ? i.sound || 0 : 0, src: `cl://lib/${i.id}/clip.webm?v=${i.edited || 0}`, thumb: `cl://lib/${i.id}/thumb.png?v=${i.edited || 0}` })), best: bests(), snds: snds(), spots: gameSpots(), bg: bgInfo() }; }
+  if (op === 'net') return { version: VERSION, at: process.env.CUTLOOSE_SIGNAL || '' }; if (op === 'copy') { require('electron').clipboard.writeText(String(a.text).slice(0, 20000)); return true; } if (op === 'open') { if (GAMES[a.kind]) { gameKind = a.kind; setTimeout(() => game?.loadURL(gameUrl(a.kind, a.join)), 0); } return true; }
   if (op === 'make') { setTimeout(() => { game?.close(); studio?.show(); studio?.focus(); studio?.webContents.executeJavaScript('newOne()', true).catch(() => {}); }, 0); return true; } if (op === 'bg') return pickBg(); if (op === 'spots') return gameSpots(); if (op === 'snd') return pickSnd(String(a.id)); if (op === 'score') { const k = ({ levels: 'bestL', brawl: 'bestB', drive: 'bestD', carnage: 'bestC' })[a.game] || 'best'; state[k] = Math.max(state[k] || 0, Math.floor(+a.score) || 0); save(); return bests(); } if (op === 'close') { setTimeout(() => game?.close(), 0); return true; }
 });
 

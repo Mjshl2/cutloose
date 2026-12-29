@@ -1,6 +1,6 @@
 // shared by all the games: sounds, voices, ready-to-play clips, and the list where you tick who joins in
 var WHO = ['Who pops up', 'shot']; // each game says what its cast is there for
-const $ = s => document.querySelector(s), W = () => innerWidth, H = () => innerHeight, rnd = (a, b) => a + Math.random() * (b - a), pickOne = a => a[Math.random() * a.length | 0];
+const $ = s => document.querySelector(s), W = () => NET.on ? NET.w : innerWidth, H = () => NET.on ? NET.h : innerHeight, DPR = window.DPR = () => devicePixelRatio * (NET.on ? NET.s : 1), PADS = () => NET.on ? [] : [...navigator.getGamepads?.() || []].filter(Boolean), rnd = (a, b) => a + Math.random() * (b - a), pickOne = a => a[Math.random() * a.length | 0];
 
 // ---------- sounds, all made on the spot ----------
 let ac, noise, out; const audio = () => { if (!$('#snd').checked) return null; if (!ac) wire(new AudioContext()); return ac; };
@@ -16,7 +16,7 @@ async function loadSfx() { if (!audio()) return; if (typeof GAMES === 'object' &
 addEventListener('click', e => { if (e.target.closest?.('.card button, .card label')) play('tick', .55); }, true);
 const SAME = new Set(['up', 'end', 'win', 'clear', 'siren', 'charge', 'rumble', 'ignite', 'head']); // these keep their pitch
 function play(n, vol = 1, rate = 1, wait = 0) { const a = audio(); if (!a) return; const L = sfx[n], t = a.currentTime + .001 + wait; if (!L?.length) { loadSfx(); const f = S[n] ? n : FALL[n]; if (f && S[f]) S[f](t); return; } if (t - (lastT[n] ?? -1) < .03 && t >= (lastT[n] ?? -1)) return; lastT[n] = t; let b; do b = pickOne(L); while (L.length > 1 && lastS[n] === b); lastS[n] = b; const s = a.createBufferSource(), v = a.createGain(); s.buffer = b; s.playbackRate.value = rate * (SAME.has(n) ? 1 : rnd(.94, 1.07)); v.gain.value = vol; s.connect(v).connect(out); s.start(t); }
-const volley = (n, gaps, ok = () => true) => { play(n); for (const d of gaps) setTimeout(() => ok() && play(n, .9), d); }; // automatic fire
+play = NET.own(play); const volley = (n, gaps, ok = () => true) => { play(n); for (const d of gaps) setTimeout(() => ok() && play(n, .9), d); }; // automatic fire
 
 // ---------- enemy voices ----------
 const VOWEL = { a: [780, 1220, 2550], o: [470, 820, 2600], u: [330, 720, 2450], e: [520, 1800, 2500], i: [300, 2250, 2950] };
@@ -55,8 +55,8 @@ const own = new Map(); // the person's own sound files, one per cutout
 let SND = {}; async function ownSound(c, again) { if (own.has(c.id) && !again) return own.get(c.id); const L = []; own.set(c.id, L); if (!audio()) { own.delete(c.id); return null; } for (let i = 0; i < Math.max(1, SND[c.id] || 1); i++) try { L.push(await ac.decodeAudioData(await (await fetch(`cl://snd/${encodeURIComponent(c.id)}/${i}?${Date.now()}`)).arrayBuffer())); } catch {} return L.length ? L : null; }
 const FIGV = k => (typeof COMICS === 'object' && COMICS[k] || typeof ARMED === 'object' && ARMED[k])?.voice, voiceOf = id => opt.voice[id] || (id.startsWith('fig:') ? FIGV(id.slice(4)) : '') || 'man';
 function scream(c, k = 1) { const a = audio(); if (!a) return; const kind = voiceOf(c.id), t = a.currentTime + .03; if (kind !== 'own') return (VOICES[kind] || VOICES.man)[1](t, k); const L = own.get(c.id); if (!L) return void ownSound(c); if (L.length) sample(fresh1(L, c.id), t, k < 1 ? k : 1, k < 1 ? 9 : 4); }
-const shout = (v, who) => { if (who && (opt.voice['fig:' + who] || !v)) return scream({ id: 'fig:' + who }); const a = audio(); if (a) VOICES[v][1](a.currentTime + .03, 1); }; // built-in characters have voices too, and can be given others
-function soundsIn(i) { // sounds chosen in the main window count here at once
+const shout = NET.own((v, who) => { if (who && (opt.voice['fig:' + who] || !v)) return scream({ id: 'fig:' + who }); const a = audio(); if (a) VOICES[v][1](a.currentTime + .03, 1); }); // built-in characters have voices too, and can be given others
+scream = NET.own(scream); function soundsIn(i) { // sounds chosen in the main window count here at once
   SND = i.snds || {}; const hv = opt.hv ||= {}; for (const k in SND) if (i.hitV?.[k] && hv[k] !== i.hitV[k]) { hv[k] = i.hitV[k]; opt.voice[k] = 'own'; } for (const k in opt.voice) if (opt.voice[k] === 'own' && !SND[k]) delete opt.voice[k]; }
 const warm = () => { loadSfx(); const used = new Set(['man', 'woman', 'big', ...Object.values(opt.voice)]); loadVox([...used]).then(() => loadVox(Object.keys(VOX))); for (const k in opt.voice) if (opt.voice[k] === 'own') ownSound({ id: k }); };
 const walk = () => { if (!sfx.step?.length) return play('steps'); for (let i = 0; i < 7; i++) play('step', .9, .95, i * .42); };
@@ -65,13 +65,13 @@ Object.assign(S, { cock: t => { hiss(t, .04, 3800, 2400, .35, 'bandpass'); hiss(
 
 const pool = new Map(); // a few ready-to-go players per clip
 function player(c) { const L = pool.get(c.id) || []; pool.set(c.id, L); let v = L.find(x => !x.busy); if (!v) { const spare = [...pool.values()].flat().filter(x => !x.busy); if (spare.length > 16) for (const [k, q] of pool) { const i = q.indexOf(spare[0]); if (i >= 0) { q.splice(i, 1); spare[0].removeAttribute('src'); spare[0].load(); } } // any number of clips, without keeping every one loaded
-    v = document.createElement('video'); v.src = c.src; v.crossOrigin = 'anonymous'; v.loop = true; v.muted = true; v.preload = 'auto'; L.push(v); } v.busy = true; v.muted = !(c.sound && $('#snd').checked); v.volume = (c.sound || 0) * .6; const jump = () => { try { v.currentTime = Math.random() * (v.duration || 0) * .7; } catch {} }; v.readyState ? jump() : v.addEventListener('loadedmetadata', jump, { once: true }); v.play().catch(() => {}); return v; }
+    v = document.createElement('video'); v.src = c.src; v.crossOrigin = 'anonymous'; v.loop = true; v.muted = true; v.preload = 'auto'; L.push(v); } v.busy = true; v.muted = !(c.sound && $('#snd').checked); v.volume = (c.sound || 0) * .6; const at = Math.random() * .7, jump = () => { try { v.currentTime = at * (v.duration || 0); } catch {} }; v.readyState ? jump() : v.addEventListener('loadedmetadata', jump, { once: true }); v.play().catch(() => {}); return v; }
 
 // ---------- the list of characters, and everything about the one that is picked in the panel beside it
 const mk = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; }, card = (id, ...k) => { const s = mk('section', { id, className: 'card big', hidden: true }, ...k); $('#start').after(s); return s; };
 var SIDES = false; const sideOf = id => opt.side?.[id] || '';
 const FIGS = () => [...(typeof ARMED === 'object' ? Object.keys(ARMED) : []), ...Object.keys(COMICS)], cap = s => s === 'rex' ? 'T. rex' : s === 'croc' ? 'Crocodile' : s[0].toUpperCase() + s.slice(1);
-const JOBS = { '': ['Mixed', 'Usually an enemy, now and then a bystander.'], foe: ['Enemy', 'Always an enemy.'], pal: ['Bystander', 'Never shoot this one. Hitting it costs you a life.'], boss: ['Boss', 'Kept back for the boss fights, where it turns up as a giant.'], pick: ['Pickup', 'Turns up as something to collect.'] };
+const JOBS = { '': ['Mixed', 'Usually an enemy, now and then a bystander.'], foe: ['Enemy', 'Always an enemy.'], pal: ['Bystander', 'Never shoot this one. The Rules page sets what a mistake costs.'], boss: ['Boss', 'Kept back for the boss fights, where it turns up as a giant.'], pick: ['Pickup', 'Turns up as something to collect.'] };
 const pickedAs = id => Object.keys(PK).find(r => PK[r].includes(id)), figPic = k => `figs/${k}${typeof ARMED === 'object' && ARMED[k] ? '_ready' : ''}.webp`;
 let wlist = 'mine', wsel = '';
 const fireOf = id => { const k = opt.fire?.[id]; if (k) return k === 'none' ? '' : k; return id.startsWith('fig:') ? FIGARM[id.slice(4)] || '' : clips.find(c => c.id === id)?.armed?.k || ''; }; // what someone fires at you
